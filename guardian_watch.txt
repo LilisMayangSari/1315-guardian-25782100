@@ -1,0 +1,47 @@
+[GUARDIAN-100] monitoring R1, CORE, S1, S2, S3, S4, S5 every 15s
+[2026-12-08 07:45:01] === cycle 1 ===
+[OK]    R1    GS-01 hostname
+[OK]    R1    GS-02 syslog
+[OK]    R1    GS-03 Loopback100
+[OK]    CORE  GS-01 hostname
+[OK]    CORE  GS-02 syslog
+[OK]    CORE  GS-04 VLAN 600
+[OK]    S1    GS-01 hostname
+[OK]    S1    GS-02 syslog
+[OK]    S1    GS-04 VLAN 600
+[OK]    S2    GS-01 hostname
+[OK]    S2    GS-02 syslog
+[OK]    S2    GS-04 VLAN 600
+[OK]    S3    GS-01 hostname
+[OK]    S3    GS-02 syslog
+[OK]    S3    GS-04 VLAN 600
+[OK]    S4    GS-01 hostname
+[OK]    S4    GS-02 syslog
+[OK]    S4    GS-04 VLAN 600
+[OK]    S5    GS-01 hostname
+[OK]    S5    GS-02 syslog
+[OK]    S5    GS-04 VLAN 600
+polled 7 devices in 6.6s
+[2026-12-08 07:45:23] === cycle 2 ===
+[OK]    R1    GS-01 hostname
+[OK]    R1    GS-02 syslog
+[OK]    R1    GS-03 Loopback100
+[OK]    CORE  GS-01 hostname
+[OK]    CORE  GS-02 syslog
+[OK]    CORE  GS-04 VLAN 600
+[OK]    S1    GS-01 hostname
+[OK]    S1    GS-02 syslog
+[OK]    S1    GS-04 VLAN 600
+[OK]    S2    GS-01 hostname
+[OK]    S2    GS-02 syslog
+[OK]    S2    GS-04 VLAN 600
+[OK]    S3    GS-01 hostname
+[OK]    S3    GS-02 syslog
+[OK]    S3    GS-04 VLAN 600
+[OK]    S4    GS-01 hostname
+[OK]    S4    GS-02 syslog
+[OK]    S4    GS-04 VLAN 600
+[OK]    S5    GS-01 hostname
+[OK]    S5    GS-02 syslog
+[OK]    S5    GS-04 VLAN 600
+polled 7 devices in 6.8s

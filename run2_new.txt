@@ -1,0 +1,51 @@
+Using /root/1315-guardian-25782100/ansible.cfg as config file
+
+PLAY [Deploy Golden State - Routers] *******************************************
+
+TASK [Enforce GS-01 Hostname] **************************************************
+ok: [R1] => {"before": {"hostname": "R1-100"}, "changed": false, "commands": []}
+
+TASK [Enforce GS-02 Syslog Server] *********************************************
+ok: [R1] => {"changed": false}
+
+TASK [Enforce GS-03 Loopback Interface Enabled and Description] ****************
+ok: [R1] => {"before": [{"enabled": true, "name": "Ethernet0/0"}, {"enabled": true, "name": "Ethernet0/1"}, {"enabled": true, "name": "Ethernet0/2"}, {"enabled": true, "name": "Ethernet0/3"}, {"description": "PROTECTED_BY_GUARDIAN_100", "enabled": true, "name": "Loopback100"}], "changed": false, "commands": []}
+
+TASK [Enforce GS-03 Loopback IP Address] ***************************************
+ok: [R1] => {"before": [{"ipv4": [{"dhcp": {"enable": true}}], "name": "Ethernet0/0"}, {"name": "Ethernet0/1"}, {"name": "Ethernet0/2"}, {"name": "Ethernet0/3"}, {"ipv4": [{"address": "10.100.100.1/32"}], "name": "Loopback100"}], "changed": false, "commands": []}
+
+PLAY [Deploy Golden State - Switches] ******************************************
+
+TASK [Enforce GS-01 Hostname] **************************************************
+ok: [S4] => {"before": {"hostname": "S4-100"}, "changed": false, "commands": []}
+ok: [S1] => {"before": {"hostname": "S1-100"}, "changed": false, "commands": []}
+ok: [S2] => {"before": {"hostname": "S2-100"}, "changed": false, "commands": []}
+ok: [CORE] => {"before": {"hostname": "CORE-100"}, "changed": false, "commands": []}
+ok: [S3] => {"before": {"hostname": "S3-100"}, "changed": false, "commands": []}
+ok: [S5] => {"before": {"hostname": "S5-100"}, "changed": false, "commands": []}
+
+TASK [Enforce GS-02 Syslog Server] *********************************************
+ok: [S4] => {"changed": false}
+ok: [S3] => {"changed": false}
+ok: [S1] => {"changed": false}
+ok: [S2] => {"changed": false}
+ok: [CORE] => {"changed": false}
+ok: [S5] => {"changed": false}
+
+TASK [Enforce GS-04 Critical VLAN] *********************************************
+ok: [S1] => {"before": [{"mtu": 1500, "name": "default", "shutdown": "disabled", "state": "active", "vlan_id": 1}, {"mtu": 1500, "name": "GUARDIAN_100", "shutdown": "disabled", "state": "active", "vlan_id": 600}, {"mtu": 1500, "name": "fddi-default", "shutdown": "enabled", "state": "active", "vlan_id": 1002}, {"mtu": 1500, "name": "token-ring-default", "shutdown": "enabled", "state": "active", "vlan_id": 1003}, {"mtu": 1500, "name": "fddinet-default", "shutdown": "enabled", "state": "active", "vlan_id": 1004}, {"mtu": 1500, "name": "trnet-default", "shutdown": "enabled", "state": "active", "vlan_id": 1005}], "changed": false, "commands": []}
+ok: [S2] => {"before": [{"mtu": 1500, "name": "default", "shutdown": "disabled", "state": "active", "vlan_id": 1}, {"mtu": 1500, "name": "GUARDIAN_100", "shutdown": "disabled", "state": "active", "vlan_id": 600}, {"mtu": 1500, "name": "fddi-default", "shutdown": "enabled", "state": "active", "vlan_id": 1002}, {"mtu": 1500, "name": "token-ring-default", "shutdown": "enabled", "state": "active", "vlan_id": 1003}, {"mtu": 1500, "name": "fddinet-default", "shutdown": "enabled", "state": "active", "vlan_id": 1004}, {"mtu": 1500, "name": "trnet-default", "shutdown": "enabled", "state": "active", "vlan_id": 1005}], "changed": false, "commands": []}
+ok: [CORE] => {"before": [{"mtu": 1500, "name": "default", "shutdown": "disabled", "state": "active", "vlan_id": 1}, {"mtu": 1500, "name": "GUARDIAN_100", "shutdown": "disabled", "state": "active", "vlan_id": 600}, {"mtu": 1500, "name": "fddi-default", "shutdown": "enabled", "state": "active", "vlan_id": 1002}, {"mtu": 1500, "name": "token-ring-default", "shutdown": "enabled", "state": "active", "vlan_id": 1003}, {"mtu": 1500, "name": "fddinet-default", "shutdown": "enabled", "state": "active", "vlan_id": 1004}, {"mtu": 1500, "name": "trnet-default", "shutdown": "enabled", "state": "active", "vlan_id": 1005}], "changed": false, "commands": []}
+ok: [S3] => {"before": [{"mtu": 1500, "name": "default", "shutdown": "disabled", "state": "active", "vlan_id": 1}, {"mtu": 1500, "name": "GUARDIAN_100", "shutdown": "disabled", "state": "active", "vlan_id": 600}, {"mtu": 1500, "name": "fddi-default", "shutdown": "enabled", "state": "active", "vlan_id": 1002}, {"mtu": 1500, "name": "token-ring-default", "shutdown": "enabled", "state": "active", "vlan_id": 1003}, {"mtu": 1500, "name": "fddinet-default", "shutdown": "enabled", "state": "active", "vlan_id": 1004}, {"mtu": 1500, "name": "trnet-default", "shutdown": "enabled", "state": "active", "vlan_id": 1005}], "changed": false, "commands": []}
+ok: [S4] => {"before": [{"mtu": 1500, "name": "default", "shutdown": "disabled", "state": "active", "vlan_id": 1}, {"mtu": 1500, "name": "GUARDIAN_100", "shutdown": "disabled", "state": "active", "vlan_id": 600}, {"mtu": 1500, "name": "fddi-default", "shutdown": "enabled", "state": "active", "vlan_id": 1002}, {"mtu": 1500, "name": "token-ring-default", "shutdown": "enabled", "state": "active", "vlan_id": 1003}, {"mtu": 1500, "name": "fddinet-default", "shutdown": "enabled", "state": "active", "vlan_id": 1004}, {"mtu": 1500, "name": "trnet-default", "shutdown": "enabled", "state": "active", "vlan_id": 1005}], "changed": false, "commands": []}
+ok: [S5] => {"before": [{"mtu": 1500, "name": "default", "shutdown": "disabled", "state": "active", "vlan_id": 1}, {"mtu": 1500, "name": "GUARDIAN_100", "shutdown": "disabled", "state": "active", "vlan_id": 600}, {"mtu": 1500, "name": "fddi-default", "shutdown": "enabled", "state": "active", "vlan_id": 1002}, {"mtu": 1500, "name": "token-ring-default", "shutdown": "enabled", "state": "active", "vlan_id": 1003}, {"mtu": 1500, "name": "fddinet-default", "shutdown": "enabled", "state": "active", "vlan_id": 1004}, {"mtu": 1500, "name": "trnet-default", "shutdown": "enabled", "state": "active", "vlan_id": 1005}], "changed": false, "commands": []}
+
+PLAY RECAP *********************************************************************
+CORE                       : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+R1                         : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+S1                         : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+S2                         : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+S3                         : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+S4                         : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+S5                         : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
